@@ -1,0 +1,16 @@
+{% extends "students/base.html" %}
+{% block title %}Delete Student | StudentHub{% endblock %}
+{% block content %}
+<div class="confirm-wrap">
+    <section class="panel confirm-panel">
+        <div class="warning-icon">!</div>
+        <p class="eyebrow">CONFIRM ACTION</p><h1>Delete Student?</h1>
+        <p class="muted">Are you sure you want to delete this student record? This action cannot be undone.</p>
+        <div class="student-summary"><strong>{{ student.name }}</strong><span>{{ student.student_id }} · {{ student.course }}</span></div>
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-actions center"><button class="btn btn-danger" type="submit">Yes, Delete</button><a class="btn btn-light" href="{% url 'student_list' %}">Cancel</a></div>
+        </form>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Student Management System{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="nav-wrap">
+            <a class="brand" href="{% url 'student_list' %}"><span class="brand-icon">S</span> Student<span>Hub</span></a>
+            <nav><a href="{% url 'student_list' %}">Dashboard</a><a href="{% url 'add_student' %}" class="nav-add">+ Add Student</a></nav>
+        </div>
+    </header>
+    <main class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert {{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer>StudentHub · Student Management System</footer>
+</body>
+</html>

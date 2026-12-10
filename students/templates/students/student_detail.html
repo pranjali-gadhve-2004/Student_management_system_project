@@ -1,0 +1,16 @@
+{% extends "students/base.html" %}
+{% block title %}Student Details | StudentHub{% endblock %}
+{% block content %}
+<div class="form-shell">
+    <a class="back-link" href="{% url 'student_list' %}">← Back to Dashboard</a>
+    <section class="panel detail-panel">
+        <p class="eyebrow">STUDENT PROFILE</p><h1>{{ student.name }}</h1><span class="id-chip">{{ student.student_id }}</span>
+        <div class="detail-grid">
+            <div><small>Age</small><strong>{{ student.age }}</strong></div>
+            <div><small>Course</small><strong>{{ student.course }}</strong></div>
+            <div><small>Marks</small><strong>{{ student.marks|floatformat:2 }} / 100</strong></div>
+        </div>
+        <div class="form-actions"><a class="btn btn-primary" href="{% url 'update_student' student.pk %}">Edit Student</a><a class="btn btn-light" href="{% url 'student_list' %}">Back</a></div>
+    </section>
+</div>
+{% endblock %}
